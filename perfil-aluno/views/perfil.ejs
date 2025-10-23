@@ -1,0 +1,43 @@
+<%- include('layout') %> 
+
+<main class="perfil-container">
+    <header class="perfil-header">
+        <img src="avatar.png" alt="Foto do Aluno" class="perfil-avatar">
+        <h1>Perfil de <%= aluno.nome %></h1>
+        <p class="matricula">Matrícula: <%= aluno.matricula %></p>
+    </header>
+
+    <section class="proficiencias">
+        <h2>Minhas Proficiências em T.I.</h2>
+        <p class="descricao">Responda a 5 perguntas base para validar e desbloquear o status de cada proficiência.</p>
+
+        <% proficiencias.forEach(proficiencia => { %>
+            <div class="card-proficiencia <%= proficiencia.status.toLowerCase() %>">
+                <div class="titulo-proficiencia">
+                    <i class="fas <%= proficiencia.icone %>"></i> 
+                    <h3><%= proficiencia.nome %></h3>
+                </div>
+                
+                <div class="status-badge">
+                    Status: 
+                    <span class="status-texto">
+                        <%= proficiencia.status === 'Disponivel' ? 'Desbloqueado' : 'Aguardando Teste' %>
+                    </span>
+                </div>
+
+                <% if (proficiencia.status === 'Pendente') { %>
+                    <a href="/teste/<%= proficiencia.id %>" class="btn-teste">Iniciar Teste de 5 Perguntas</a>
+                <% } else { %>
+                    <p class="desbloqueado">Parabéns! Proficiência Validada.</p>
+                <% } %>
+            </div>
+        <% }); %>
+
+        <div class="card-proficiencia adicionar-proficiencia">
+            <form id="formAdicionarProficiencia" action="/proficiencia/adicionar" method="POST">
+                <input type="text" name="nova_proficiencia" placeholder="Ex: Cibersegurança, DevOps, etc." required>
+                <button type="submit" class="btn-adicionar"><i class="fas fa-plus"></i> Adicionar Proficiência</button>
+            </form>
+        </div>
+    </section>
+</main>

@@ -1,0 +1,102 @@
+/* /public/style.css */
+
+/* Geral */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+.perfil-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Cabeçalho do Perfil */
+.perfil-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 30px;
+}
+
+.perfil-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 4px solid #007bff;
+}
+
+/* Proficiências */
+.proficiencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card-proficiencia {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.titulo-proficiencia i {
+    font-size: 1.5em;
+    margin-right: 10px;
+    color: #007bff;
+}
+
+/* Status Colors */
+.pendente {
+    border-left-color: #ffc107; /* Amarelo */
+}
+.disponivel {
+    border-left-color: #28a745; /* Verde */
+}
+
+.status-badge {
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.status-texto {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: white;
+}
+
+/* Cores do Status */
+.disponivel .status-texto {
+    background-color: #28a745;
+}
+.pendente .status-texto {
+    background-color: #ffc107;
+}
+
+/* Botões */
+.btn-teste {
+    display: block;
+    padding: 10px;
+    margin-top: 10px;
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.btn-teste:hover {
+    background-color: #0056b3;
+}

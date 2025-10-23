@@ -1,0 +1,21 @@
+{
+  "name": "projetouninove2semestre2025",
+  "version": "1.0.0",
+  "description": "[estagios bridge]",
+  "devDependencies": {
+    "parcel": "^2.16.0"
+  },
+  "scripts": {
+    "start": "parcel index.html",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "[Daniel Siqueira]",
+  "license": "(ISC)",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.1.0",
+    "firebase": "^12.4.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,134 @@
+<form action="enviar_token.php" method="POST">
+    <h2>Recuperação de Senha</h2>
+    <p>Insira seu e-mail para receber o link de redefinição.</p>
+    
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" required>
+    
+    <button type="submit">Enviar Link de Redefinição</button>
+    
+    <?php if (isset($_GET['msg'])) echo "<p class='message'>Sua solicitação foi enviada.</p>"; ?>
+</form>
+<style>
+/* Importação de uma fonte moderna (Exemplo: Inter do Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #007bff; /* Azul vibrante para o botão */
+    --primary-hover: #0056b3;
+    --background-color: #f4f7f6; /* Fundo suave */
+    --form-bg: #ffffff; /* Fundo do formulário branco */
+    --text-color: #333333;
+    --border-color: #d1d5db; /* Borda sutil */
+    --focus-ring-color: rgba(0, 123, 255, 0.25);
+    --success-color: #28a745;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px; /* Largura máxima controlada */
+    padding: 20px;
+}
+
+.modern-form {
+    background-color: var(--form-bg);
+    padding: 30px;
+    border-radius: 12px; /* Cantos arredondados */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border: 1px solid #e0e0e0;
+}
+
+.modern-form h2 {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+.modern-form .description {
+    color: #6c757d;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.modern-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.modern-form input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Cantos suavemente arredondados */
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modern-form input[type="email"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    /* Efeito de foco sutil */
+    box-shadow: 0 0 0 3px var(--focus-ring-color); 
+}
+
+/* Estilo do botão */
+.modern-form button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.modern-form button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px); /* Pequeno efeito 3D ao passar o mouse */
+}
+
+.modern-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Estilo da mensagem de sucesso (PHP) */
+.modern-form .message {
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+}
+
+.modern-form .success {
+    background-color: #d4edda;
+    color: var(--success-color);
+    border-color: #c3e6cb;
+}</style>

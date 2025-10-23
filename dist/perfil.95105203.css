@@ -1,0 +1,98 @@
+body {
+  color: #333;
+  background-color: #f4f7f6;
+  font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.perfil-container {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  box-shadow: 0 4px 12px #0000001a;
+}
+
+.perfil-header {
+  text-align: center;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+}
+
+.perfil-avatar {
+  object-fit: cover;
+  border: 4px solid #007bff;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 10px;
+}
+
+.proficiencias {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  display: grid;
+}
+
+.card-proficiencia {
+  background: #fafafa;
+  border-left: 5px solid #ccc;
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  display: flex;
+  box-shadow: 0 2px 4px #0000000d;
+}
+
+.titulo-proficiencia i {
+  color: #007bff;
+  margin-right: 10px;
+  font-size: 1.5em;
+}
+
+.pendente {
+  border-left-color: #ffc107;
+}
+
+.disponivel {
+  border-left-color: #28a745;
+}
+
+.status-badge {
+  margin: 10px 0;
+  font-size: .9em;
+}
+
+.status-texto {
+  color: #fff;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-weight: bold;
+}
+
+.disponivel .status-texto {
+  background-color: #28a745;
+}
+
+.pendente .status-texto {
+  background-color: #ffc107;
+}
+
+.btn-teste {
+  text-align: center;
+  color: #fff;
+  background-color: #007bff;
+  border-radius: 5px;
+  margin-top: 10px;
+  padding: 10px;
+  text-decoration: none;
+  transition: background-color .3s;
+  display: block;
+}
+
+.btn-teste:hover {
+  background-color: #0056b3;
+}
+/*# sourceMappingURL=perfil.95105203.css.map */

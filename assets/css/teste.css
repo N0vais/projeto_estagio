@@ -1,0 +1,268 @@
+:root {
+    /* Cores */
+    --cor-primaria: #004599; /* Azul Vibrante */
+    --cor-secundaria: #333; /* Roxo Escuro - Pouco usado, mantido para completude */
+    --cor-accent: #FFC107; /* Amarelo/Âmbar para destaque */
+
+    /* Paleta de Fundo e Texto (Dark/Light Mode-friendly) */
+    --text-light: #f0f0f0;
+    --text-dark: #2c3e50; /* Usado para elementos em fundos claros, mas o modal é escuro */
+    --bg-dark: #1f253d; /* Não está sendo usado diretamente no modal, mas útil */
+
+    /* Fundos */
+    --cor-fundo-modal: rgba(0, 0, 0, 0.7); /* Fundo do Overlay (Preto com 70% opacidade) */
+    --cor-fundo-cabecalho-rodape: #1a202c; /* Não usado no modal, mantido */
+    --cor-fundo-corpo: #f0f2f5; /* Não usado no modal, mantido */
+
+    /* Tipografia */
+    --fonte-corpo: 'Inter', sans-serif;
+
+    /* Espaçamento e Bordas */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1.0rem; /* Antigo --espacamento-padrao (24px se 1rem=24px, mas geralmente 1rem=16px) */
+    --spacing-md: 1.5rem;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px; /* Antiga --borda-arredondada-padrao */
+}
+
+/* ------------------------------------------------------------------------- */
+/* OVERLAY GERAL */
+/* ------------------------------------------------------------------------- */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Transição unificada de visibilidade e opacidade */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease, visibility 0.4s; /* Transição reduzida ligeiramente e unificada */
+
+    font-family: var(--fonte-corpo);
+}
+
+.login-overlay.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ------------------------------------------------------------------------- */
+/* CONTAINER DO MODAL */
+/* ------------------------------------------------------------------------- */
+.container-modal {
+    /* Estilo de Glassmorphism */
+    background-color: var(--cor-fundo-modal);
+    color: var(--text-light);
+    backdrop-filter: blur(10px);
+    
+    /* Box-model e Layout */
+    padding: 40px var(--spacing-sm); /* Usando variável de espaçamento */
+    width: min(90%, 600px); /* Otimização: Uso de min() para melhor responsividade em telas maiores e menores */
+    max-width: 600px;
+    text-align: center;
+    overflow: hidden; /* Essencial para as transições de fase */
+
+    /* Bordas e Sombras */
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Sombra mais escura */
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------------------- */
+/* TIPOGRAFIA BÁSICA */
+/* ------------------------------------------------------------------------- */
+h1 {
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+p {
+    opacity: 0.8;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ------------------------------------------------------------------------- */
+/* GESTÃO DE FASES (TRANSIÇÃO) */
+/* ------------------------------------------------------------------------- */
+/* Classe genérica para fases de tela dentro do modal */
+.modal-stage {
+    /* Usar position: absolute para transição de slides é ok, mas é crucial 
+       que o .container-modal tenha position: relative (garantido pelo overflow: hidden) 
+       e que a largura seja gerenciada. */
+    position: absolute;
+    width: calc(100% - 80px); /* Ajuste de padding de 40px (total 80px), ajustado para ser mais flexível */
+    top: 40px; /* Alinhar com o início do padding do container (se necessário, ou manter fluxo normal) */
+    left: 40px;
+    right: 40px;
+    margin: 0 auto; /* Centraliza a fase absoluta */
+    
+    opacity: 0;
+    pointer-events: none; /* Impede interação quando invisível */
+    transition: opacity 0.5s ease, transform 0.5s ease; /* Transição unificada */
+}
+
+.modal-stage.active {
+    opacity: 1;
+    transform: translateX(0) !important; /* !important garante prioridade sobre a transição inicial */
+    position: relative; /* Volta ao fluxo normal para ocupar espaço e permitir que o container-modal se ajuste */
+    pointer-events: auto; /* Permite interação */
+}
+
+/* FASE 1: Seleção de Perfil */
+.card-area {
+    /* Define o estado inicial para a transição de entrada (da esquerda para o centro) */
+    transform: translateX(-100%);
+}
+
+/* FASE 2: Formulário de Login */
+.login-form {
+    /* Define o estado inicial para a transição de entrada (da direita para o centro) */
+    transform: translateX(100%);
+}
+
+/* ------------------------------------------------------------------------- */
+/* COMPONENTES DA FASE 1 (Seleção de Perfil) */
+/* ------------------------------------------------------------------------- */
+.profile-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: var(--spacing-md); /* Usando variável de espaçamento (24px) */
+    margin-top: var(--spacing-md);
+}
+
+.profile-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-md) var(--spacing-sm);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: transparent;
+    box-shadow: 0 8px 15px var(--cor-accent);
+}
+
+.profile-card i {
+    font-size: 40px;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* COMPONENTES DA FASE 2 (Formulário de Login) */
+/* ------------------------------------------------------------------------- */
+.input-group {
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.9em;
+    font-weight: 300;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px var(--spacing-sm);
+    border: 2px solid transparent; /* Adicionado borda transparente para evitar "salto" no focus */
+    border-radius: var(--border-radius-sm);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--cor-primaria);
+    background: rgba(255, 255, 255, 0.05); /* Fundo sutilmente mais escuro ao focar */
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    color: var(--cor-primaria);
+    font-size: 0.9em;
+    text-decoration: none;
+    margin-bottom: var(--spacing-md);
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: #3a75c4; /* Uso de um tom secundário para hover */
+}
+
+/* ------------------------------------------------------------------------- */
+/* BOTÕES GERAIS */
+/* ------------------------------------------------------------------------- */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: var(--cor-primaria);
+    color: white;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s;
+}
+
+button:hover {
+    background: #0056b3; /* Tom mais escuro do Azul Vibrante */
+}
+
+button:active {
+    transform: scale(0.98); /* Uso de 0.98 para um efeito mais sutil */
+}
+
+.back-link {
+    margin-top: var(--spacing-md);
+    cursor: pointer;
+    color: var(--cor-primaria);
+    transition: opacity 0.3s;
+}
+
+.back-link:hover {
+    opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------------- */
+/* RESPONSIVIDADE */
+/* ------------------------------------------------------------------------- */
+@media (max-width: 650px) { /* Ajustado para um ponto de quebra mais relevante para o modal */
+    .container-modal {
+        /* Garante que o modal ocupe mais espaço em telas pequenas */
+        width: 95%;
+        padding: var(--spacing-md);
+    }
+    
+    /* Ajusta a largura das fases para o novo padding */
+    .modal-stage {
+        left: var(--spacing-md);
+        right: var(--spacing-md);
+        width: calc(100% - 2 * var(--spacing-md));
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-cards {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    .profile-card {
+        padding: 20px;
+    }
+}

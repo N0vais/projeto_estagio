@@ -1,0 +1,341 @@
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --background-color: #000000b3;
+  --card-background: #ffffffc4;
+  --cor-fundo-cabecalho-rodape: #1a202c;
+  --cor-accent: #ffc107;
+  --cor-borda: #d6c310;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px #0000001a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-image: url("fundo.6d9fdac6.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+}
+
+.container-form-cadastro {
+  backdrop-filter: blur(5px);
+  background: var(--card-background);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  width: 650px;
+  height: 100%;
+  margin-top: 20px;
+  padding: 40px;
+  transition: all .3s ease-in-out;
+}
+
+h1, h2 {
+  color: #343a40;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--secondary-color);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.close-button {
+  color: red;
+  cursor: pointer;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  width: 50px;
+  margin-top: 30px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 10px;
+  font-size: 1.1em;
+  transition: background .3s, transform .1s;
+}
+
+.close-button:hover {
+  box-shadow: 0 8px 15px var(--cor-accent);
+  background: none;
+  transform: translateY(-5px)scale(1.02);
+}
+
+.card-area, .form-section {
+  opacity: 0;
+  transition: opacity .4s, transform .4s;
+  display: none;
+  transform: translateY(20px);
+}
+
+.card-area.active, .form-section.active {
+  opacity: 1;
+  display: grid;
+  transform: translateY(0);
+}
+
+.form-section.hidden {
+  display: none;
+}
+
+.profile-cards {
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+  display: flex;
+}
+
+.profile-card {
+  text-align: center;
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  flex: 1;
+  padding: 40px 1.3rem;
+  transition: transform .3s, all .3s, box-shadow .3s;
+}
+
+.profile-card:hover {
+  box-shadow: 0 8px 15px var(--cor-accent);
+  background: none;
+  transform: translateY(-5px)scale(1.02);
+}
+
+.profile-card.selected {
+  backdrop-filter: blur(50px);
+  color: #adb5bd;
+  border: 3px dashed var(--cor-borda);
+  background-color: #96939e27;
+  transform: scale(1.05);
+}
+
+.profile-card i {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.profile-card h2 {
+  color: #343a40;
+  margin: 0;
+  font-size: 16px;
+}
+
+.input-group, .form-fields > div {
+  margin-bottom: 20px;
+}
+
+label {
+  color: #495057;
+  margin-bottom: 5px;
+  font-weight: bold;
+  display: block;
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  background: #ffffff26;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  transition: border-color .3s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 .2rem #007bff40;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.button, .button2 {
+  border: 1px solid var(--cor-accent);
+  color: #495057;
+  cursor: pointer;
+  text-align: center;
+  background: none;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color .3s, opacity .3s;
+  display: block;
+}
+
+.button:hover:not(:disabled) {
+  color: #495057;
+  box-shadow: 0 5px 10px var(--cor-accent);
+  background-color: #e9ecef;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: .7;
+  background-color: #adb5bd;
+}
+
+.button-group {
+  gap: 15px;
+  margin-top: 25px;
+  display: flex;
+}
+
+.button2 {
+  background-color: var(--success-color);
+  color: #fff;
+  flex: 1;
+}
+
+#edit-btn {
+  background-color: var(--secondary-color);
+}
+
+.button2:hover {
+  opacity: .9;
+}
+
+.error-message {
+  color: var(--danger-color);
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.loading-animation {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+  display: flex;
+}
+
+.spinner {
+  border: 4px solid #0000001a;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 15px;
+  animation: 1s linear infinite spin;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#password-checklist {
+  margin-top: 10px;
+  padding: 10px 0;
+  list-style: none;
+}
+
+#password-checklist li {
+  color: var(--secondary-color);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+#password-checklist li.valid {
+  color: var(--success-color);
+}
+
+#password-checklist li.invalid {
+  color: var(--danger-color);
+}
+
+@media (width <= 600px) {
+  .container-form-cadastro {
+    margin-top: 0;
+    padding: 20px;
+  }
+
+  .profile-cards {
+    flex-direction: column;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.password-toggle-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.toggle-password {
+  cursor: pointer;
+  padding: 5px;
+  font-size: 18px;
+  transition: color .2s;
+  position: absolute;
+  top: 0;
+  right: 12px;
+  transform: translateY(calc(50% + 14px));
+}
+
+.password-toggle-group label {
+  margin-bottom: 5px;
+}
+
+.toggle-password.fa-eye-slash {
+  color: var(--primary-color);
+}
+
+.back-btn {
+  border: 1px solid var(--cor-accent);
+  width: 100%;
+  color: var(--secondary-color);
+  cursor: pointer;
+  background: none;
+  border-radius: 4px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  padding: 10px;
+  font-size: 14px;
+  transition: background-color .3s, color .3s;
+  display: flex;
+}
+
+.back-btn i {
+  margin-right: 8px;
+}
+
+.back-btn:hover {
+  color: #495057;
+  box-shadow: 0 5px 10px var(--cor-accent);
+  background-color: #e9ecef;
+}
+
+#profile-selection .back-btn {
+  display: none;
+}
+/*# sourceMappingURL=cadastro.525fe8d7.css.map */
